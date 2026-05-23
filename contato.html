@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ford</title>
+
+    <link href="css/reset.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+  
+
+    <script src="js/form.js" defer></script>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div>
+            <img src="img/logo-ford-256.png" width="150" class="logo" />
+        </div>
+
+        <nav>
+
+            <ul>
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li>
+                    <a href="lancamento.html">Lançamento</a>
+                </li>
+
+                <li>
+                    <a href="contato.html">Contato</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <div class="centro">
+
+            <div class="imagemm">
+
+                <div class="imagem-carro">
+                    <img src="img/xls 2.2 diesel.jpg" alt="">
+                </div>
+
+                <form onsubmit="Post(this, event)">
+
+                    <h2>Sobre Você</h2>
+
+                    <input 
+                        type="text"
+                        name="nome"
+                        placeholder="Nome"
+                        required
+                    >
+                    <input 
+                        type="text"
+                        name="sobrenome"
+                        placeholder="Sobrenome"
+                        required
+                    >
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="E-mail"
+                        required
+                    >
+                    <input
+                        type="cpf"
+                        name="cpf"
+                        placeholder="cpf"
+                        required
+                    >
+
+                    <input
+                        type="tel"
+                        name="telefone"
+                        placeholder="Telefone"
+                        required
+                    >
+
+                    <select name="tipoContato">
+
+                        <option value="">
+                            Tipo de Contato
+                        </option>
+
+                        <option value="elogio">
+                            Elogio
+                        </option>
+
+                        <option value="reclamacao">
+                            Reclamação
+                        </option>
+
+                        <option value="solicitacao">
+                            Solicitação
+                        </option>
+
+                    </select>
+
+                    <textarea
+                        name="mensagem"
+                        placeholder="Sua Mensagem"
+                        rows="5"
+                    ></textarea>
+
+                    <button
+                        type="submit"
+                        class="btn-enviar"
+                    >
+                        Enviar
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+  <footer>
+
+    <div class="social-links">
+
+        <h3>Redes Sociais</h3>
+
+        <a href="https://www.facebook.com/FordBrasil/" target="_blank">
+
+            <img src="img/facebook-50.png" alt="">
+
+        </a>
+
+        <a href="https://www.youtube.com/@ford" target="_blank">
+
+            <img src="img/youtube-squared-50.png" alt="">
+
+        </a>
+
+        <a href="https://www.instagram.com/ford/" target="_blank">
+
+            <img src="img/instagram-logo-50.png">
+
+        </a>
+
+    </div>
+
+    <p>
+        © 2026 Ford Brasil | Viva o Novo. Todos os direitos reservados.
+    </p>
+
+    <img id="fordfoto"
+         src="img/ford-96.png"
+         alt="">
+
+</footer>
+
+</body>
+
+</html>

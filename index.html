@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ford</title>    
+    <link href="css/reset.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <script src="js/carousel.js"></script>
+</head>
+<body>
+    <header>       
+        <div>
+            <img src="img/logo-ford-256.png" width="150" class="logo" />
+        </div>
+        <nav>
+            <ul>
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+                <li>
+                    <a href="lancamento.html">Lançamento</a>
+                </li>
+                <li>
+                    <a href="contato.html">Contato</a>
+                </li>
+            </ul>
+        </nav>
+
+    </header>
+    <main>
+        <div id="carousel">
+        </div>
+        <div id="carousel-title">
+        </div>
+         <button id="esquerda"><</button>
+       <button id="direita">></button>
+        <script>
+             //insert each image on carousel
+             
+            carouselArr.push(new Carousel( "imagem_1.jpg","Esta é a nova Ranger Ford 2022. Verifique novidades.","lancamento.html"));
+            carouselArr.push(new Carousel("imagem_2.jpg","Ford: A Nossa História","lancamento.html"));
+            carouselArr.push(new Carousel("imagem_3.jpg","Nova Ford Bronco Sport 2022","lancamento.html"));
+            Carousel.Start(carouselArr);
+              
+        </script>
+      
+    </main>
+ <footer>
+
+    <div class="social-links">
+
+        <h3>Redes Sociais</h3>
+
+        <a href="https://www.facebook.com/FordBrasil/" target="_blank">
+
+            <img src="img/facebook-50.png" alt="">
+
+        </a>
+
+        <a href="https://www.youtube.com/@ford" target="_blank">
+
+            <img src="img/youtube-squared-50.png" alt="">
+
+        </a>
+
+        <a href="https://www.instagram.com/ford/" target="_blank">
+
+            <img src="img/instagram-logo-50.png">
+
+        </a>
+
+    </div>
+
+    <p>
+        © 2026 Ford Brasil | Viva o Novo. Todos os direitos reservados.
+    </p>
+
+    <img id="fordfoto"
+         src="img/ford-96.png"
+         alt="">
+
+</footer>  
+</body>
+</html>
