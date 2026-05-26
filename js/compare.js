@@ -1,178 +1,188 @@
-
 //car
 let carArr = [];
 
 class Car {
-   
 
-    constructor(nome, preco, alturaCacamba, alturaVeiculo, alturaSolo, capacidadeCarga, motor, potencia, volumeCacamba, roda, image){  this.nome = nome;
-        this.preco = preco;
-        this.alturaCacamba = alturaCacamba;
-        this.alturaVeiculo = alturaVeiculo;
-        this.alturaSolo = alturaSolo;
-        this.capacidadeCarga = capacidadeCarga;
-        this.motor = motor;
-        this.potencia = potencia;
-        this.volumeCacamba = volumeCacamba;
-        this.roda = roda;
-        this.image = image;
-       
+    constructor(nome, preco, alturaCacamba, alturaVeiculo, alturaSolo, capacidadeCarga, motor, potencia, volumeCacamba, roda, image){
+
+       this.nome = nome;
+       this.preco = preco;
+       this.alturaCacamba = alturaCacamba;
+       this.alturaVeiculo = alturaVeiculo;
+       this.alturaSolo = alturaSolo;
+       this.capacidadeCarga = capacidadeCarga;
+       this.motor = motor;
+       this.potencia = potencia;
+       this.volumeCacamba = volumeCacamba;
+       this.roda = roda;
+       this.image = image;
+
     }
-} 
-const carros = [
 
-    new Car(
-        "XL Cabine Simples 2.2 Diesel 4X4 MT 2022",
-        "R$ 183850",
-        "511",
-        "1821",
-        "232",
-        "1234",
-        "2.2",
-        "160",
-        "1420",
-        "Aço Estampado 16",
-        "img/XL Cabine.jpg"
-    ),
-
-    new Car(
-        "XLS 2.2 Diesel 4X4 AT 2022",
-        "R$ 220690",
-        "511",
-        "1821",
-        "232",
-        "1525",
-        "2.2",
-        "160",
-        "1680",
-        "Liga Leve 17",
-        "img/xls 2.2 diesel.jpg"
-    ),
-
-    new Car(
-        "Storm 3.2 Diesel 4X4 AT 2022",
-        "R$ 222790",
-        "511",
-        "1821",
-        "232",
-        "1040",
-        "3.2",
-        "200",
-        "1180",
-        "Liga Leve 17",
-        "img/storm.jpg"
-    )
-];
-
-
-function GetCarArrPosition(arr, carClass) {
-    for(let i = 0; i < arr.length; i++){
-        if(arr[i].nome  === carClass.nome)
-            return i;
-    }
-    return -1;
 }
+
+
+// search on array if exist carClass returning 1 if not return -1
+function GetCarArrPosition(arr, carClass) {
+
+    for(let i = 0; i < arr.length; i++){
+
+        if(arr[i].nome === carClass.nome)
+
+            return i;
+
+    }
+
+    return -1;
+
+}
+
 
 function SetCarToCompare(el, carClass) {
-   
-    if(carClass instanceof Car){       
-        if(el.checked){
 
-            if(carArr.length >= 2){
+    if(el.checked && carArr.length >= 2){
 
-                alert("Selecione apenas 2 carros.");
+        alert("Você só pode comparar 2 carros ao mesmo tempo.");
 
-                el.checked = false;
+        el.checked = false;
 
-                return;
-            }
+        return;
 
-             carArr.push(carClass);
-                
-            
-        } else {   
-            let position = GetCarArrPosition(carArr, carClass);
-
-            if(position >= 0){
-
-                carArr.splice(position,1);
-
-          
-        } 
-
-    } 
-}else {
-        throw "You need set a Car Class";
     }
+
+    if(el.checked){
+
+        carArr.push(carClass);
+
+    }else{
+
+        const index = GetCarArrPosition(carArr, carClass);
+
+        if(index !== -1){
+
+            carArr.splice(index,1);
+
+        }
+
+    }
+
 }
 
+
+
 function ShowCompare() {
-    if(carArr.length < 2) {
-        alert("Precisa marcar 2 carros para apresentar a comparação");
+
+    if(carArr.length < 2){
+
+        alert("Precisa marcar 2 carros para apresentar a comparação.");
+
         return;
+
     }
 
     UpdateCompareTable();
+
     document.getElementById("compare").style.display = "flex";
+
 }
+
 
 function HideCompare(){
-    document.getElementById("compare").style.display = "none"; 
+
+    document.getElementById("compare").style.display = "none";
+
 }
+
+
 
 function UpdateCompareTable() {
-     for(let i = 0; i < 2; i++){
 
-        let car = carArr[i];
+    const compare0 = carArr[0];
+    const compare1 = carArr[1];
 
-        document.getElementById(`compare_image_${i}`).innerHTML =
-            `<img src="${car.image}" width="250">`;
-
-        document.getElementById(`compare_modelo_${i}`).innerText =
-            car.nome;
-
-        document.getElementById(`compare_alturacacamba_${i}`).innerText =
-            car.alturaCacamba;
-
-        document.getElementById(`compare_alturaveiculo_${i}`).innerText =
-            car.alturaVeiculo;
-
-        document.getElementById(`compare_alturasolo_${i}`).innerText =
-            car.alturaSolo;
-
-        document.getElementById(`compare_capacidadecarga_${i}`).innerText =
-            car.capacidadeCarga;
-
-        document.getElementById(`compare_motor_${i}`).innerText =
-            car.motor;
-
-        document.getElementById(`compare_potencia_${i}`).innerText =
-            car.potencia;
-
-        document.getElementById(`compare_volumecacamba_${i}`).innerText =
-            car.volumeCacamba;
-
-        document.getElementById(`compare_roda_${i}`).innerText =
-            car.roda;
-
-       document.getElementById(`compare_preco_${i}`).innerText =
-    car.preco.toLocaleString("pt-BR");
-    }
     
+    document.getElementById("compare_image_0").innerHTML =
+    `<img src="${compare0.image}" width="150">`;
+
+    document.getElementById("compare_image_1").innerHTML =
+    `<img src="${compare1.image}" width="150">`;
+
+
+    document.getElementById("compare_modelo_0").innerHTML =
+    compare0.nome;
+
+    document.getElementById("compare_modelo_1").innerHTML =
+    compare1.nome;
+
+
+   
+    document.getElementById("compare_preco_0").innerHTML =
+    "R$ " + compare0.preco.toLocaleString("pt-BR");
+
+    document.getElementById("compare_preco_1").innerHTML =
+    "R$ " + compare1.preco.toLocaleString("pt-BR");
+
+
+   
+    document.getElementById("compare_alturacacamba_0").innerHTML =
+    compare0.alturaCacamba;
+
+    document.getElementById("compare_alturacacamba_1").innerHTML =
+    compare1.alturaCacamba;
+
+
+   
+    document.getElementById("compare_alturaveiculo_0").innerHTML =
+    compare0.alturaVeiculo;
+
+    document.getElementById("compare_alturaveiculo_1").innerHTML =
+    compare1.alturaVeiculo;
+
+
+  
+    document.getElementById("compare_alturasolo_0").innerHTML =
+    compare0.alturaSolo;
+
+    document.getElementById("compare_alturasolo_1").innerHTML =
+    compare1.alturaSolo;
+
+
+    
+    document.getElementById("compare_capacidadecarga_0").innerHTML =
+    compare0.capacidadeCarga;
+
+    document.getElementById("compare_capacidadecarga_1").innerHTML =
+    compare1.capacidadeCarga;
+
+
+ 
+    document.getElementById("compare_motor_0").innerHTML =
+    compare0.motor;
+
+    document.getElementById("compare_motor_1").innerHTML =
+    compare1.motor;
+
+
+  
+    document.getElementById("compare_potencia_0").innerHTML =
+    compare0.potencia;
+
+    document.getElementById("compare_potencia_1").innerHTML =
+    compare1.potencia;
+
+
+
+    document.getElementById("compare_volumecacamba_0").innerHTML =
+    compare0.volumeCacamba;
+
+    document.getElementById("compare_volumecacamba_1").innerHTML =
+    compare1.volumeCacamba;
+
+
+    document.getElementById("compare_roda_0").innerHTML =
+    compare0.roda;
+
+    document.getElementById("compare_roda_1").innerHTML =
+    compare1.roda;
+
 }
-
-const checkboxes = document.querySelectorAll(".custom-checkbox");
-
-
-checkboxes.forEach((checkbox, index) => {
-
-    checkbox.addEventListener("change", function(){
-
-        SetCarToCompare(this, carros[index]);
-
-    });
-});
-
-
-
-
